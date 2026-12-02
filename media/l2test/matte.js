@@ -29,7 +29,7 @@
   // The page reads --profile-art / --profile-art-mobile from the inline style of .gs-server-bg (React). Inline !important wins over every stylesheet,
   // and the original values are remembered so a server without a place gets its own picture back.
   const PLACE_ART = { 1: 'falls', 2: 'tower2', 3: 'sunset' }
-  // Phones (owner 17.11): portrait 9:16 pictures — place 1 waterfalls, place 2 storm tower, place 3 sunset, every other server the rainbow.
+  // Phones (owner 17.11): portrait 9:16 pictures — place 1 waterfalls, place 2 storm tower, place 3 sunset; every other server its summer castle (21.11).
   const PHONE_ART = { 1: 'falls', 2: 'storm', 3: 'sunset' }
   const OURS = /\/media\/(l2test\/(falls|tower2|sunset)-|worlds\/lineage-2\/bg-)/
   function paintServerPage() {
@@ -40,7 +40,8 @@
       const id = isL2 ? PLACE_ART[place] : undefined
       const want = {}
       if (id) want['--profile-art'] = `url("/media/l2test/${id}-1536.webp")`
-      if (isL2) want['--profile-art-mobile'] = `url("/media/worlds/lineage-2/bg-${PHONE_ART[place] || 'rainbow'}-p.webp")`
+      // every other Lineage II server keeps the page's own 9:16 summer castle (owner 21.11: «в л2 замок был в обычных, кроме топ 1,2,3»)
+      if (isL2 && PHONE_ART[place]) want['--profile-art-mobile'] = `url("/media/worlds/lineage-2/bg-${PHONE_ART[place]}-p.webp")`
       for (const k of ['--profile-art', '--profile-art-mobile']) {
         const cur = bg.style.getPropertyValue(k), mine = bg.style.getPropertyPriority(k) === 'important' && OURS.test(cur)
         if (want[k]) {

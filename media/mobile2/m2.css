@@ -5,7 +5,8 @@ html[data-m2]{--m2-lime:#c8ff55;--m2-lime-ink:#14200a;--m2-gold:#f2c46b;--m2-mut
 html[data-m2] .m2-glass{background-color:#0a0e1452;background-image:linear-gradient(180deg,#ffffff17,#ffffff03 45%);-webkit-backdrop-filter:blur(18px) saturate(1.7) brightness(.92);backdrop-filter:blur(18px) saturate(1.7) brightness(.92);border:1px solid #ffffff29;box-shadow:inset 0 1px 0 #ffffff2e,0 10px 30px -14px #000a}
 
 /* bottom bar: 5 tabs */
-html[data-m2] body .gs-mobile-nav.m2-nav{display:flex!important;height:calc(66px + env(safe-area-inset-bottom));padding:6px 4px env(safe-area-inset-bottom);background:#0b0f15b8;border-top:1px solid #ffffff1c;-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);z-index:60}
+html[data-m2]{--m2-nav-height:66px}
+html[data-m2] body .gs-mobile-nav.m2-nav{display:flex!important;height:calc(var(--m2-nav-height) + env(safe-area-inset-bottom));padding:6px 4px env(safe-area-inset-bottom);background:#0b0f15b8;border-top:1px solid #ffffff1c;-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);z-index:60}
 html[data-m2] .m2-tab{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;line-height:1.1;color:#8c97a6;transition:color .2s}
 html[data-m2] .m2-tab.on{color:var(--m2-lime)}
 html[data-m2] .m2-tab-i{position:relative;display:grid;place-items:center;transition:transform .2s}
@@ -19,9 +20,10 @@ html[data-m2] .m2-home main.gs-page-main,html[data-m2] .m2-head-on main.gs-page-
 html[data-m2] .m2-head{position:relative;z-index:55;padding:calc(10px + env(safe-area-inset-top)) 14px 0}
 html[data-m2] .m2-toprow{display:flex;align-items:center;gap:8px}
 html[data-m2] .m2-grow{flex:1}
-html[data-m2] .m2-chip{display:flex;align-items:center;gap:8px;min-height:44px;max-width:62vw;padding:5px 12px 5px 6px;border-radius:999px;font-weight:700;color:#f2f4f7;background:#0b0f15a8;border:1px solid #ffffff2b;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html[data-m2] .m2-chip{display:flex;align-items:center;gap:8px;min-width:0;min-height:44px;max-width:62vw;padding:5px 12px 5px 6px;border-radius:999px;font-weight:700;color:#f2f4f7;background:#0b0f15a8;border:1px solid #ffffff2b;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 html[data-m2] .m2-chip img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
 html[data-m2] .m2-chip b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-m2] .m2-chip svg,html[data-m2] .m2-toprow .m2-icon{flex-shrink:0}
 html[data-m2] .m2-icon{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#f2f4f7;background:#0b0f15a8;border:1px solid #ffffff2b;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 html[data-m2] .m2-head .gs-header-coins{height:44px;min-width:44px;border-radius:14px;background:#2a1f0acc;border:1px solid #f2c46b8c;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 html[data-m2] .m2-icon{border-radius:14px}
@@ -189,17 +191,38 @@ html[data-m2] body .gs-rating-page .gsb-pair .gsb-head:not(#a):not(#b):not(#c){d
 html[data-m2] .m2-st.vote{color:#eef7e6;border-color:#c8ff5533;background:#c8ff5510}
 html[data-m2] .m2-st.vote svg{color:#c8ff55}
 
-/* server page: pinned Голос · Поддержать · Играть bar replaces the tab bar (as in the mockup) */
-html[data-m2] .m2-actionbar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#0b0f15c4;border-top:1px solid #ffffff1c;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
-html[data-m2] body:has(.m2-actionbar) .gs-mobile-nav.m2-nav:not(#a){display:none!important}
-html[data-m2] body:has(.m2-actionbar) main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+/* Server actions share the bottom of the screen with the primary navigation. */
+html[data-m2] body:has(.m2-actionbar) {
+  --m2-action-height: 60px;
+  --m2-nav-bottom: calc(var(--m2-nav-height) + env(safe-area-inset-bottom));
+  --m2-server-bars-height: calc(var(--m2-nav-bottom) + var(--m2-action-height));
+}
+html[data-m2] .m2-actionbar {
+  position: fixed;
+  inset: auto 0 var(--m2-nav-bottom) 0;
+  z-index: 61;
+  display: flex;
+  gap: 6px;
+  height: var(--m2-action-height);
+  padding: 7px 10px;
+  background: #111923f7;
+  border-top: 1px solid #ffffff24;
+}
+html[data-m2] .m2-actionbar .m2-btn { height: 44px; padding-inline: 10px; font-size: 13.5px; }
+html[data-m2] .m2-actionbar .m2-server-vote { flex: 0 0 44px; padding: 0; }
+html[data-m2] body:has(.m2-actionbar) :is(.gs-page-main, .gs-site-footer):not(#a) {
+  padding-bottom: calc(var(--m2-server-bars-height) + 10px) !important;
+}
+html[data-m2] body:has(.m2-actionbar) .gs-help-fab { bottom: calc(var(--m2-server-bars-height) + 12px); }
+html[data-m2] body:has(.m2-actionbar) .gs-to-top { bottom: calc(var(--m2-server-bars-height) + 12px); }
+html[data-m2] body:has(.m2-actionbar):has(.gs-help-fab) .gs-to-top { bottom: calc(var(--m2-server-bars-height) + 68px); }
+
 html[data-m2] .m2-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;border-radius:14px;font:800 14.5px Inter,system-ui,sans-serif;transition:transform .12s;white-space:nowrap;min-width:0}
 html[data-m2] .m2-btn:active{transform:scale(.97)}
-html[data-m2] .m2-btn.vote{flex:0 0 auto}
 html[data-m2] .m2-btn.lime{background:#c8ff55;color:#14200a}
 html[data-m2] .m2-btn.gold{background:linear-gradient(140deg,#f6d27c,#d39a33);color:#2a1a05}
 html[data-m2] .m2-btn.dark{background:#ffffff12;border:1px solid #ffffff2b;color:#f2f4f7}
-@media (max-width:370px){html[data-m2] .m2-actionbar{gap:6px;padding-inline:8px}html[data-m2] .m2-btn{padding:0 10px;font-size:13.5px}html[data-m2] .m2-btn.vote .t{display:none}html[data-m2] .m2-btn.vote{width:48px;padding:0}}
+@media (max-width:370px){html[data-m2] .m2-btn{padding:0 10px;font-size:13.5px}}
 
 /* support sheet as in the mockup: bottom sheet, «Сразу в ТОП-1» first, lime quick sums, payment methods (balance only, the rest «скоро») */
 html[data-m2] body dialog.gs-support-dialog:not(#a):not(#b):not(#c):not(#d){inset:auto 0 0!important;width:100%!important;max-width:none!important;height:auto!important;max-height:92dvh!important;margin:0!important;border-radius:26px 26px 0 0!important;border-width:1px 0 0!important;background:#0d1219f2!important}
@@ -218,8 +241,6 @@ html[data-m2] .m2-votes-today>span{flex:1;display:flex;flex-direction:column}
 html[data-m2] .m2-votes-today small{color:#9aa6b4;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 html[data-m2] .m2-votes-today b{font:800 24px Inter,system-ui,sans-serif;color:#f2f4f7}
 html[data-m2] .m2-votes-today .m2-btn{flex:0 0 auto}
-/* the old pinned «Играть» strip gives way to the new action bar */
-html[data-m2] body .gs-profile-cta-bar:not(#a):not(#b){display:none!important}
 
 /* ===== owner review 17.11 (phone) ===== */
 /* support sheet: compact cover that scrolls away, swipe down on it to close; the balance bar no longer covers the amount; no page scroll behind; lighter (no heavy blur) */
@@ -244,8 +265,6 @@ html[data-m2] body .gs-profile-similar .gs-row-metric:not(#a):not(#b){flex:1 1 1
 html[data-m2] body .gs-profile-similar .gs-row-metric>div{flex:1}
 html[data-m2] body .gs-profile-similar .gs-score-pill{height:32px!important;min-height:32px!important}
 html[data-m2] body .gs-profile-similar .gs-row-line [data-favorite],html[data-m2] body .gs-profile-similar .gs-row-line button{width:40px!important;height:40px!important;min-width:40px}
-/* «наверх» sits above the action bar */
-html[data-m2] body:has(.m2-actionbar) .gs-to-top{bottom:calc(84px + env(safe-area-inset-bottom))!important;z-index:96}
 html[data-m2] body .gs-profile-similar .gs-row-line:not(#a):not(#b){position:relative;padding-right:58px!important}
 html[data-m2] body .gs-profile-similar .gs-row-line button:not(#a):not(#b){position:absolute;right:8px;top:50%;margin-top:-20px}
 html[data-m2] body .gs-rating-page .gsb-pair .gsb-strip:not(#a):not(#b):not(#c){display:none!important}
@@ -318,11 +337,12 @@ html[data-m2] .m2-tile small{color:#9aa6b4;font-size:12px}
 html[data-m2] .m2-tile .rose{color:#ff5d6c}html[data-m2] .m2-tile .violet{color:#b99bff}html[data-m2] .m2-tile .cyan{color:#34e6f5}
 html[data-m2] .m2-wallet{background-image:radial-gradient(120% 140% at 0 0,#f2c46b33,transparent 60%),linear-gradient(180deg,#ffffff14,#ffffff03 50%);border-color:#f2c46b4d}
 html[data-m2] .m2-wallet>small{color:#9aa6b4;font-size:12.5px}
-html[data-m2] .m2-sum{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
-html[data-m2] .m2-sum b{font:800 28px Inter,system-ui,sans-serif;color:#ffe3a1}
-html[data-m2] .m2-sum span{color:#9aa6b4;font-size:13px}
-html[data-m2] .m2-row2{display:flex;gap:8px}
-html[data-m2] .m2-row2 .m2-btn{height:44px}
+html[data-m2] .m2-sum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 10px}
+html[data-m2] .m2-sum b{min-width:0;overflow-wrap:anywhere;font:800 clamp(22px,7vw,28px) Inter,system-ui,sans-serif;color:#ffe3a1}
+html[data-m2] .m2-sum span{color:#c4ced8;font-size:13px;white-space:nowrap}
+html[data-m2] .m2-wallet-empty{margin:0 0 10px;color:#f2dfb0;font-size:13px}
+html[data-m2] .m2-row2{display:flex;flex-wrap:wrap;gap:8px}
+html[data-m2] .m2-row2 .m2-btn{flex:1 1 128px;min-height:44px;height:auto;text-align:center;white-space:normal}
 html[data-m2] .m2-list{padding:0 14px;display:grid}
 html[data-m2] .m2-list>*{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;border-top:1px solid #ffffff12;text-align:left;font-size:14.5px;color:#eef2f6}
 html[data-m2] .m2-list>*:first-child{border-top:0}
@@ -382,15 +402,11 @@ html[data-m2] .m2-note{display:flex;flex-direction:column;gap:2px;padding:12px 1
 html[data-m2] .m2-note b{font-size:15px}
 html[data-m2] .m2-note small{color:#9aa6b4;font-size:12.5px}
 html[data-m2] .m2-notes .m2-muted{padding:10px 2px}
-/* search window: compact top sheet instead of a full screen with a big intro */
+/* Center the search in the visible area left by the mobile keyboard. */
 @layer gs-glass-lab {
-html[data-m2] body .gs-search-overlay:not(#a):not(#b){align-items:flex-start!important;justify-content:center!important;padding:10px 10px 0!important}
+html[data-m2] body .gs-search-overlay:not(#a):not(#b){align-items:center!important;justify-content:center!important;padding:12px!important}
 html[data-m2] body .gs-search-overlay .gs-search-surface:not(#a):not(#b){height:auto!important;max-height:calc(var(--gs-search-height,100dvh) - 24px)!important;border-radius:20px!important;background:#0c1017f2!important;border:1px solid #ffffff2e!important}
-html[data-m2] body .gs-search-overlay .gs-search-intro:not(#a):not(#b){position:absolute!important;top:6px;right:6px;z-index:3;padding:0!important;min-height:0!important;background:none!important;border:0!important}
-html[data-m2] body .gs-search-overlay .gs-search-intro>div:first-child{display:none!important}
-html[data-m2] body .gs-search-overlay .gs-search-input-row:not(#a):not(#b){padding:10px 56px 10px 14px!important;min-height:56px}
 html[data-m2] body .gs-search-overlay .gs-search-close{width:44px;height:44px}
-html[data-m2] body .gs-search-overlay .gs-search-results{max-height:60dvh}
 }
 /* bottom bar is more solid and the content never ends under it */
 html[data-m2] body .gs-mobile-nav.m2-nav:not(#a){background:#0b0f15eb;-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
@@ -450,7 +466,7 @@ html[data-m2] .m2-btn.dark.vote{background:linear-gradient(140deg,#cbb6ff,#8f6bf
 html[data-m2] .m2-back2{flex:none;min-height:36px;padding:0 12px;margin-right:8px;border-radius:999px;background:#0a0e14a6;border:1px solid #ffffff2e;color:#f2f4f7;font:700 13px Inter,system-ui,sans-serif;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 /* server tabs: the same glass chips as on the home */
 html[data-m2] body .gs-server-profile .gs-server-tabs:not(#a):not(#b):not(#c){background:none!important;border:0!important;padding:0!important;gap:6px!important;width:100%;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html[data-m2] body .gs-server-profile .gs-server-tabs a:not(#a):not(#b):not(#c){flex:1;justify-content:center;min-height:40px!important;height:40px;border-radius:999px!important;padding:0 8px!important;font-size:13.5px!important;color:#d7dee7!important;background-color:#0a0e1466!important;border:1px solid #ffffff29!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html[data-m2] body .gs-server-profile .gs-server-tabs a:not(#a):not(#b):not(#c){flex:1;justify-content:center;min-height:40px!important;height:40px;border-radius:999px!important;padding:0 8px!important;font-size:13.5px!important;color:#d7dee7!important;background-color:rgba(14,14,16,.72)!important;border:1px solid #ffffff29!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html[data-m2] body .gs-server-profile .gs-server-tabs a[aria-current="page"]:not(#a):not(#b):not(#c){background:#c8ff55!important;border-color:#c8ff55!important;color:#14200a!important}
 /* cabinet: a dark veil over the picture, so nothing reads as «too transparent» */
 /* the cabinet picture + a flat veil, strength --acc-veil (default .45, set per page by the admin panel «Вид»); replaces the built-in three-step gradient */
@@ -514,6 +530,8 @@ html[data-m2] body .gs-account-page :is(.gs-demo-control,.m2-card,.gs-account-ca
 @layer gs-glass-lab {
 html[data-page-glass] body main :is(.gs-row,.m2-card,section.owner.glass,.surface,.gs-panel):not(.gs-account-page *):not([data-glass-surface]):not(#a):not(#b):not(#c){background-color:rgba(16,20,27,var(--page-glass))!important}
 html[data-page-glass] body :is(.m2-chip,.m2-search,.m2-gbar,.chronicle-picker):not(.gs-account-page *):not(#a):not(#b):not(#c):not(#d){background-color:rgba(16,20,27,var(--page-glass))!important}
+/* rate chips and the catalogue search follow the same density (owner 21.11: «слишком прозрачное на ПК рейты», «каталог слишком прозрачно») */
+html[data-page-glass] body main :is(.gs-chip:not(.is-active),.gs-catalog-search):not(.gs-account-page *):not(#a):not(#b):not(#c):not(#d){background-color:rgba(16,20,27,var(--page-glass))!important;border-color:#ffffff29!important}
 }
 /* the GameScout cover of an opening without its own banner: the logo sits in the free band under the date and the heart, not behind them (owner 17.11) */
 @layer gs-glass-lab {
@@ -555,11 +573,182 @@ html[data-m2] body .gs-crumbs:not(#a)>:is(a,svg){flex:none}
 html[data-m2] body .gs-crumbs:not(#a)>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 html[data-m2] body .gs-crumbs:not(#a)>a{padding:8px 0}
 
-/* search on the phone: one compact sheet, the field and the close cross in ONE row (owner 18.11: «крестик накладывается на поиск, окно большое, нелепое») */
+/* Search has its own header, with the query field inset beneath it. */
 @layer gs-glass-lab {
-html[data-m2] body .gs-search-overlay .gs-search-surface:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f){display:grid!important;grid-template-columns:minmax(0,1fr) 56px;grid-template-rows:auto minmax(0,1fr);height:auto!important;max-height:min(480px,calc(var(--gs-search-height,100dvh) - 24px))!important}
-html[data-m2] body .gs-search-overlay .gs-search-intro:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f){position:static!important;grid-column:2;grid-row:1;align-self:center;justify-self:center;padding:8px 0 !important;margin:0!important}
-html[data-m2] body .gs-search-overlay .gs-search-input-row:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f){grid-column:1;grid-row:1;margin:8px 0 8px 10px!important;padding:2px 10px 2px 12px!important;min-height:48px}
-html[data-m2] body .gs-search-overlay .gs-search-results:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f){grid-column:1 / -1;grid-row:2;max-height:none!important;min-height:0;overflow-y:auto}
-html[data-m2] body .gs-search-overlay .gs-search-surface>*:not(.gs-search-intro):not(.gs-search-input-row):not(.gs-search-results){display:none!important}
+html[data-m2] body .gs-search-overlay .gs-search-surface:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) {
+  display:flex!important;
+  height:auto!important;
+  max-height:min(480px,calc(var(--gs-search-height,100dvh) - 24px))!important;
 }
+html[data-m2] body .gs-search-overlay .gs-search-intro:not(#a):not(#b) {
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px 8px!important;
+}
+html[data-m2] body .gs-search-overlay .gs-search-intro h2 {
+  margin:0;
+  font-size:19px!important;
+}
+html[data-m2] body .gs-search-overlay .gs-search-input-row:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) {
+  margin:0 16px 12px!important;
+  padding:0 12px!important;
+  min-height:48px!important;
+  background:#0b1018!important;
+  border-color:#526471!important;
+}
+html[data-m2] body .gs-search-overlay .gs-search-results:not(#a):not(#b):not(#c):not(#d) {
+  padding:0 16px 14px!important;
+  overflow-y:auto;
+}
+}
+
+/* 19.11: phone review — clear surfaces, short paths and one checkout screen. */
+@layer gs-glass-lab {
+html body .gs-community-verification:not(#a):not(#b):not(#c):not(#d){padding:14px 16px!important;border:1px solid #ffffff26!important;border-radius:16px!important;background:#101820ed!important;color:#e5ebf2!important;font:400 14px/1.6 var(--font-sans)!important;max-width:72ch}
+html body .gs-community-page>p:not(#a):not(#b):not(#c){color:#e5ebf2!important}
+html body .gs-community-page>p:not(.gs-community-verification){padding:12px 16px;border-radius:14px;background:#101820ed}
+html body .gs-vote-panel .gs-vote-tally{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+html body .gs-vote-panel .gs-vote-tally strong{font:700 28px/1.2 var(--font-sans);color:#f5f7fa}
+html body .gs-vote-panel .gs-vote-tally strong span{font:500 14px/1.4 var(--font-sans);color:#d4dde7}
+html body .gs-vote-panel .gs-vote-tally>span,html body .gs-vote-starter{font:400 12px/1.5 var(--font-sans);color:#b9c6d4}
+html body .gs-vote-rules summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:#c8ff55;font-size:13px}
+html body .gs-vote-rules p{font-size:13px;line-height:1.6;margin:6px 0;color:#c0cbd7}
+@media(max-width:767px){
+html[data-m2] body .m2-search-row{position:relative;display:flex;gap:8px;align-items:stretch;margin-top:10px}
+html[data-m2] body .m2-search-row .m2-search{flex:1;min-width:0;margin:0;padding:0 14px}
+html[data-m2] body .m2-filter{display:grid;place-items:center;width:52px;min-width:52px;border-radius:16px;background:#101820e0;border:1px solid #ffffff2e;color:#eef3f8}
+html[data-m2] body .gs-admin-premium:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) .gs-admin-groups{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:0!important;overflow:visible!important}
+html[data-m2] body .gs-admin-premium:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) .gs-admin-groups button{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-width:0!important;min-height:48px!important;width:100%!important;padding:10px 8px!important;margin:0!important;font:600 13px/1.2 var(--font-sans)!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere}
+html[data-m2] body .gs-admin-groups>button:last-child:nth-child(odd){grid-column:1/-1}
+html[data-m2] body .gs-admin-groups button svg{flex:none;width:17px;height:17px}
+html[data-m2] body .gs-rating-page .gsb-pair:not(#a):not(#b):not(#c):not(#d):not(#e){margin-top:10px!important;gap:0!important}
+html[data-m2] body .gs-rating-page .gsb-pair .gsb:not(#a):not(#b):not(#c):not(#d):not(#e){padding:0!important;margin-top:0!important;min-height:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html[data-m2] body .gs-rating-page .gsb-pair .gsb-inner:not(#a):not(#b):not(#c):not(#d):not(#e){padding:0!important;margin:0!important;min-height:0!important}
+html[data-m2] body .gs-rating-page .gsb-pair :is(.gsb-frost,.gsb-edge,.gsb-head,.gsb-more){display:none!important}
+html[data-m2] body .gs-rating-page .gsb-pair .gsb-list:not(#a):not(#b):not(#c):not(#d):not(#e){padding:0!important;margin:0!important;gap:8px!important;min-height:0!important}
+html[data-m2] body .gs-opening-empty:not(#a):not(#b):not(#c){display:grid!important;gap:8px!important;min-height:0!important;padding:16px!important;background:#101820e0!important;border:1px solid #ffffff20!important;border-radius:16px!important;color:#e8eef5!important}
+html[data-m2] body .gs-opening-empty b{font:700 16px/1.4 var(--font-sans)!important}
+html[data-m2] body .gs-opening-empty span{font:400 13px/1.5 var(--font-sans)!important;color:#bac7d5!important}
+/* Full viewport, one document scroll. The cover is a compact identity row, not another hero. */
+html body dialog.gs-support-dialog:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i){position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;background:#10151d!important;box-shadow:none!important;color:#f2f5f9!important;transform:none!important}
+html body dialog.gs-support-dialog .gs-qv-cover:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i){position:relative!important;height:auto!important;min-height:76px!important;max-height:none!important;padding:12px 16px!important;background:#161e28!important;overflow:hidden!important}
+html body dialog.gs-support-dialog .gs-qv-cover>img,html body dialog.gs-support-dialog .gs-qv-cover::before,html body dialog.gs-support-dialog .gs-qv-cover::after{display:none!important}
+html body dialog.gs-support-dialog .gs-qv-cover-body:not(#a):not(#b):not(#c):not(#d):not(#e){position:static!important;display:flex!important;gap:10px!important;padding:0!important;align-items:center!important}
+html body dialog.gs-support-dialog .gs-qv-logo:not(#a):not(#b):not(#c):not(#d):not(#e){width:44px!important;height:44px!important;min-width:44px!important;border-radius:12px!important}
+html body dialog.gs-support-dialog .gs-qv-title h2:not(#a):not(#b):not(#c):not(#d):not(#e){font:700 17px/1.3 var(--font-sans)!important;margin:2px 0!important;overflow-wrap:anywhere!important}
+html body dialog.gs-support-dialog .gs-qv-kicker{font-size:10px!important;line-height:1.4!important;letter-spacing:.05em!important;color:#aab7c5!important}
+html body dialog.gs-support-dialog .gs-support-dialog-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f){position:sticky!important;top:0!important;z-index:4!important;display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:56px!important;padding:6px 16px!important;border-bottom:1px solid #ffffff16!important;background:#10151d!important}
+html body dialog.gs-support-dialog .gs-support-dialog-head h2{font:600 15px/1.4 var(--font-sans)!important}
+html body dialog.gs-support-dialog .gs-support-dialog-head button{min-width:44px!important;min-height:44px!important}
+html body dialog.gs-support-dialog .gs-support-studio:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i){display:flex!important;flex-direction:column!important;padding:16px 16px calc(24px + env(safe-area-inset-bottom))!important;gap:14px!important;width:100%!important;box-sizing:border-box!important}
+html body dialog.gs-support-dialog .gs-support-studio :is(.gs-panel,.gs-support-checkout,.gs-support-payment,.gs-support-account,.gs-support-buy,.gs-inline-topup,.gs-topup):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i){position:static!important;min-width:0!important;width:100%!important;max-width:none!important;max-height:none!important;height:auto!important;overflow:visible!important;padding:0!important;margin:0!important;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body dialog.gs-support-dialog .gs-support-studio[data-fixed-server=true] .gs-support-target{display:none!important}
+html body dialog.gs-support-dialog .gs-support-studio .gs-support-preview:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i){display:none!important}
+html body dialog.gs-support-dialog .gs-support-studio.is-paying .gs-support-form:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i){display:none!important}
+html body dialog.gs-support-dialog .gs-support-amount-section:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f){margin:0!important;gap:10px!important}
+html body dialog.gs-support-dialog .gs-support-anon{font-size:13px!important;min-height:44px;gap:10px!important}
+html body dialog.gs-support-dialog .gs-support-anon input{width:20px;height:20px;flex:none;accent-color:#c8ff55}
+html body dialog.gs-support-dialog .gs-support-wallet{display:flex!important;justify-content:space-between!important;gap:12px!important;font-size:13px!important;margin:8px 0!important}
+html body dialog.gs-support-dialog .gs-support-note{border-radius:14px!important;padding:12px!important;background:#ffffff08!important;border:1px solid #ffffff20!important;font-size:13px!important;line-height:1.5!important;margin-bottom:12px!important}
+html body dialog.gs-support-dialog .gs-support-studio :is(.gs-panel,.gs-support-checkout,.gs-support-payment,.gs-support-account,.gs-support-buy,.gs-inline-topup):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i){display:block!important}
+html body dialog.gs-support-dialog .gs-support-studio .gs-topup{display:grid!important;gap:12px!important}
+html body dialog.gs-support-dialog .gs-topup-methods button:not(#a):not(#b):not(#c):not(#d):not(#e){display:flex!important;align-items:center!important;gap:12px!important;min-height:64px!important;padding:12px!important;border-radius:14px!important;border:1px solid #ffffff26!important;background:#ffffff05!important;box-shadow:none!important;text-align:left!important}
+html body dialog.gs-support-dialog .gs-topup-methods button[aria-pressed=true]:not(#a):not(#b):not(#c):not(#d):not(#e){border-color:#c8ff55!important;background:#c8ff5510!important}
+html body dialog.gs-support-dialog .gs-topup-sum:not(#a):not(#b):not(#c):not(#d):not(#e){padding:12px 0!important;background:none!important;border-radius:0!important;border-top:1px solid #ffffff1c!important}
+html body dialog.gs-support-dialog :is(.gs-topup-pay,.gs-support-action){min-height:48px!important;font-size:15px!important;width:100%!important;border-radius:14px!important;white-space:normal!important}
+html body dialog.gs-support-dialog .gs-support-back-amount{display:flex!important;align-items:center!important;min-height:44px!important;padding:0!important;border:0!important;margin-bottom:10px!important;background:none!important;border-radius:0!important;font-size:13px!important;color:#b9c6d4!important}
+html body dialog.gs-support-dialog .gs-topup-legal{font-size:11px!important;line-height:1.5!important;margin:0!important;color:#9aa9bb!important}
+html body dialog.gs-support-dialog .gs-support-checkout>a:last-child{font-size:12px!important;min-height:44px!important}
+}
+}
+@layer gs-glass-lab{@media(max-width:767px){html body dialog.gs-support-dialog .gs-support-compact-projection{display:block!important;font-size:13px!important;line-height:1.5!important;color:#c8ff55!important;margin:0!important;padding:8px 0!important}}}
+
+/* Keep every method tappable on short phones; an overlaid payment action hides the method below it. */
+@layer gs-glass-lab {
+  @media (min-width:768px) {
+    html body .gs-support-dialog .gs-support-studio.is-paying .gs-support-buy {
+      justify-content:center !important;
+    }
+    .gs-support-studio.is-paying .gs-inline-topup {
+      width:min(100%, 38rem);
+      min-width:0;
+    }
+  }
+}
+
+/* ===== Readability on phones (owner 21.11.2026: «много чего прозрачное, плохо читается») =====
+   Everything that stood straight on the picture gets a dark material of its own: bottom bar, section tabs, quick-action tiles and their
+   captions, the add-server header / steps / notes, the footer. Follows the «Стекло табличек» value when one is set (--page-glass), otherwise a fixed density. */
+@layer gs-glass-lab {
+@media (max-width:767px) {
+/* the bar's own paint is set inline by the glass lab; an opaque layer behind its icons stops page text showing through it */
+/* the glass lab paints the bar inline with var(--gs-page-fill); redefining that variable on the bar itself makes it solid */
+html[data-m2] body nav.gs-mobile-nav.m2-nav:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g){--gs-page-fill:rgba(10,13,18,.96)!important;--page-glass:.96!important;background-color:rgba(10,13,18,.96)!important}
+html[data-m2] body .gs-mobile-nav.m2-nav:not(#a):not(#b):not(#c)::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(10,13,18,.9);pointer-events:none}
+html[data-m2] body .gs-world-tabs a:not([aria-current=page]):not(#a):not(#b):not(#c){background-color:rgba(12,15,21,.78)!important;border:1px solid #ffffff2e!important;color:#e9edf2!important}
+html[data-m2] body .gs-world-tabs a[aria-current=page]:not(#a):not(#b):not(#c){background-color:#c3f34f!important;color:#17230c!important;border:1px solid #d6ff83!important}
+/* quick actions: one even dark card per action, icon and caption inside (owner 21.11: «криво» with separate caption pills) */
+html[data-m2] body .m2-shortcuts .m2-sc:not(#a):not(#b){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;padding:10px 4px 8px!important;border-radius:18px!important;background:rgba(12,15,21,.82)!important;border:1px solid #ffffff26!important;box-shadow:inset 0 1px 0 #ffffff12!important}
+html[data-m2] body .m2-shortcuts .m2-sc i:not(#a):not(#b){width:44px!important;height:44px!important;background:none!important;background-image:none!important;border:0!important;box-shadow:none!important}
+html[data-m2] body .m2-shortcuts .m2-sc span:not(#a):not(#b){display:flex!important;align-items:center!important;justify-content:center!important;min-height:30px!important;padding:0!important;background:none!important;color:#f2f4f7!important;font-size:12px!important;line-height:1.2!important;text-align:center!important}
+html[data-m2] body .gs-add-head:not(#a):not(#b){background:rgba(10,12,16,.86)!important;border-bottom-color:#ffffff1f!important}
+html[data-m2] body .gs-add-head button,html[data-m2] body .gs-add-head a:not(.gs-logo){color:#e9edf2!important}
+html[data-m2] body .gs-stepper:not(#a):not(#b){padding:10px 12px!important;border-radius:16px;background:rgba(12,15,21,.82)!important;border:1px solid #ffffff24}
+html[data-m2] body .gs-stepper span[class*="rounded-full"][class*="text-ink-500"]:not(#a):not(#b){background:rgba(255,255,255,.06)!important;border-color:#ffffff40!important;color:#c3cad3!important}
+html[data-m2] body .gs-add-aside>:is(div,p):not(.m2-card):not(#a):not(#b):not(#c){color:#d8dde3!important}
+html[data-m2] body .gs-add-aside>p:not(#a):not(#b):not(#c){padding:10px 12px!important;border-radius:14px;background:rgba(12,15,21,.82)!important;border:1px solid #ffffff1f}
+/* drop-down lists, menus and the filter sheet were glass over the page: rows of the list showed through the options (owner 21.11). Their own paint is
+   inline from the glass lab, so an opaque layer goes behind the content instead. */
+html[data-m2] body :is(.gs-select-options,.gs-games-menu,[role=menu],[role=listbox]:not(#gs-search-options)):not(#a):not(#b):not(#c){isolation:isolate}
+html[data-m2] body :is(.gs-select-options,.gs-games-menu,[role=menu],[role=listbox]:not(#gs-search-options)):not(#a):not(#b):not(#c)::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(11,14,19,.97);pointer-events:none}
+html[data-m2] body .gs-sheet>div.absolute.bottom-0:not(#a):not(#b):not(#c){isolation:isolate}
+/* the sheet's pseudo layer is switched off by the theme (content:none), so the panel itself gets the solid fill (owner 21.11: «фильтр всё равно прозрачный») */
+html[data-m2] body .gs-sheet>div.absolute.bottom-0:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f){background:#0b0e13!important;background-image:none!important}
+html[data-m2] body :is(.gs-select-options,.gs-games-menu,[role=menu],[role=listbox]:not(#gs-search-options)):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f){background:#0b0e13!important;background-image:none!important}
+html[data-m2] body .gs-sheet>div.absolute.bottom-0:not(#a):not(#b):not(#c)::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(11,14,19,.97);pointer-events:none}
+html[data-m2] body .gs-sheet>button.absolute.inset-0:not(#a):not(#b):not(#c)::after{content:'';position:absolute;inset:0;background:rgba(4,6,9,.62);pointer-events:none}
+/* support window: nothing may be wider than the screen (owner's phone showed the amount, price and buttons cut at the right edge) */
+html body dialog.gs-support-dialog:not(#a):not(#b):not(#c):not(#d){overflow-x:hidden!important}
+html body dialog.gs-support-dialog .gs-support-studio :not(#a):not(#b):not(#c):not(#d):not(#e){min-width:0;max-width:100%;box-sizing:border-box}
+html body dialog.gs-support-dialog .gs-support-studio :is(.gs-support-form,.gs-support-amount-section,.gs-topup,.gs-support-checkout,.gs-support-payment,.gs-topup-methods):not(#a):not(#b):not(#c):not(#d):not(#e){grid-template-columns:minmax(0,1fr)!important}
+/* notices (errors, warnings) were lines of text straight on the picture */
+html[data-m2] body main div[class*="rounded-lg"][class*="border"][class*="px-4"][class*="py-3"]:not(#a):not(#b):not(#c){background-color:rgba(12,15,21,.84)!important}
+html[data-m2] body footer.gs-site-footer:not(#a):not(#b){background:linear-gradient(180deg,rgba(9,11,15,.7),rgba(9,11,15,.94) 40%)!important}
+html[data-m2] body footer.gs-site-footer :is(a,summary,span,p){color:#e3e8ee!important}
+}
+}
+
+/* phone header: the filter button is exactly as tall as the search field next to it (owner 21.11: «высокая кнопка») */
+@layer gs-glass-lab {
+html[data-m2] body .m2-search-row .m2-search:not(#a):not(#b):not(#c){margin:0!important}
+html[data-m2] body .m2-search-row .m2-filter:not(#a):not(#b):not(#c){height:52px!important;align-self:center!important}
+}
+
+/* header «Избранное» on wide screens: light glass like its neighbours instead of a muddy black box (owner 21.11) */
+@layer gs-glass-lab {
+html body .gs-site-header .gs-header-favorites:not(#a):not(#b):not(#c):not(#d){background:rgba(255,255,255,.08)!important;background-image:none!important;border:1px solid #ffffff30!important;color:#f2f4f7!important;-webkit-text-fill-color:#f2f4f7!important;text-shadow:none!important;box-shadow:inset 0 1px 0 #ffffff14!important}
+html body .gs-site-header .gs-header-favorites:hover:not(#a):not(#b):not(#c):not(#d){background:rgba(255,255,255,.13)!important;border-color:#ffffff4d!important}
+html body .gs-site-header .gs-header-favorites[aria-current=page]:not(#a):not(#b):not(#c):not(#d){border-color:#c3f34f!important}
+}
+
+/* rating page on wide screens: the two boards keep their designed width, so the title, the «Поддержать сервер» bar and the media boards
+   below take the same column instead of the full page (owner 21.11: «таблицы в центре, а поддержка сбоку — странно») */
+@layer gs-glass-lab {
+@media (min-width:1024px){
+html body .gs-rating-page>.gs-container:not(#a):not(#b):not(#c){max-width:968px!important;padding-left:0!important;padding-right:0!important}
+html body .gs-rating-page section.mx-auto.grid:not(#a):not(#b):not(#c){max-width:none!important;padding-left:0!important;padding-right:0!important}
+html body .gs-rating-page .gsb-pair:not(#a):not(#b):not(#c){justify-content:space-between!important}
+}
+}
+
+/* phone header: room between the world chip / coins / bell row and the search row (owner 22.11: «слишком слитно») */
+html[data-m2] body .m2-toprow:not(#a):not(#b){gap:10px}
+html[data-m2] body .m2-search-row:not(#a):not(#b){margin-top:14px}
+/* server page: the «Назад / Главная» row no longer sticks to the card below (owner 22.11) */
+html[data-m2] body .gs-server-profile .gs-profile-dossier:not(#a):not(#b){margin-top:14px!important}
+
+.m2-notes-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.m2-notes-head h3 { margin:0; }
+.m2-notes-caption { margin:2px 0 12px; color:#becbd7; font-size:14px; }
+.m2-reminder-link { display:flex; align-items:center; min-height:44px; color:#d5ff9a; text-decoration:underline; text-underline-offset:4px; }
+.m2-tile small { overflow-wrap:anywhere; }

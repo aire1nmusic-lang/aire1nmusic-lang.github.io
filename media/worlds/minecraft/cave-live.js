@@ -31,7 +31,8 @@
     const root = document.documentElement
     document.querySelectorAll('[data-mcv-host] video').forEach(v => { v.defaultPlaybackRate = v.playbackRate = speed() })
     // the cave is also what an admin gets by picking «Пещера кристаллов» (data-wbg=cave), so the video plays there too
-    const want = root.dataset.world === 'minecraft' && (!root.dataset.wbg || root.dataset.wbg === 'cave') && root.dataset.wbgAnim !== 'off' && wide() && !reduced.matches
+    // a mode with its own background (mode-live.js, html[data-mode-bg]) takes the scene instead
+    const want = root.dataset.world === 'minecraft' && !root.dataset.modeBg && (!root.dataset.wbg || root.dataset.wbg === 'cave') && root.dataset.wbgAnim !== 'off' && wide() && !reduced.matches
     if (!want) { clear(); return }
     const scene = document.querySelector('.l2a .scene'), backdrop = document.querySelector('.gs-world-backdrop'), account = document.querySelector('.gs-account-layout')
     // the cabinet shows the same background as the world pages (owner 17.11.2026); its backdrop is hidden, so the video goes into the layout itself
@@ -51,7 +52,7 @@
   let queued = false
   const schedule = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; sync() }) }
   new MutationObserver(muts => { if (muts.some(m => !(m.target instanceof Element && m.target.closest('[data-mcv-host]')))) schedule() })
-    .observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-world', 'data-wbg', 'data-wbg-anim', 'data-wbg-speed'] })
+    .observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-world', 'data-wbg', 'data-wbg-anim', 'data-wbg-speed', 'data-mode-bg'] })
   document.addEventListener('visibilitychange', () => document.querySelectorAll('[data-mcv-host] video').forEach(v => document.hidden ? v.pause() : v.play().catch(() => {})))
   reduced.addEventListener?.('change', schedule)
   addEventListener('resize', () => { clear(); schedule() })

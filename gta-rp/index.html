@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ru" class="dark">
-  <head>
-    <meta name="robots" content="noindex,nofollow" />
+  <head><meta name="robots" content="noindex,nofollow">
     <style id="gs-cascade-order">@layer gs-glass-lab,gs-review-surfaces,gs-owner;</style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -17,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Saira:wdth,wght@112.5,800&family=Noto+Serif:wght@400;600;700&family=Philosopher:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Saira:wdth,wght@112.5,800&family=Noto+Serif:wght@400;600;700&family=Philosopher:wght@700&family=Cinzel:wght@700&family=Pixelify+Sans:wght@600&family=Oswald:wght@700&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
@@ -44,7 +43,7 @@
       }
     </script>
       <link rel="stylesheet" href="/media/l2test/world.css?v=20261119a" />
-      <link rel="stylesheet" href="/media/mobile2/m2.css?v=20261118f" />
+    <link rel="stylesheet" href="/media/mobile2/m2.css?v=20261130-search-dialog" />
     <script>
       /* New phone version decided before the first paint (no flash of the old one): on for everybody below 768 px (owner 17.11), «?mobile2=0» turns it off
          for a device (remembered as gs.mobile2 = 0). Until the app takes over, the page stays hidden for at most 1.5 s instead of showing the old layout. */
@@ -58,11 +57,11 @@
       } catch (e) {}
     </script>
     <style>html[data-m2-boot] #root{visibility:hidden}html[data-m2-boot] body{background:#0b0d11}</style>
-    <script type="module" crossorigin src="/assets/index-CtgvXJv3.js"></script>
+    <script type="module" crossorigin src="/assets/index-BMTuAhbl.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-XKyaHtl9.js">
-    <link rel="modulepreload" crossorigin href="/assets/shared-Bj5vwpgS.js">
-    <link rel="stylesheet" crossorigin href="/assets/shared-BQrlCPCU.css">
-    <link rel="stylesheet" crossorigin href="/assets/index-CMrls-c3.css">
+    <link rel="modulepreload" crossorigin href="/assets/shared-Toh0O-ZH.js">
+    <link rel="stylesheet" crossorigin href="/assets/shared-BPXrVLFf.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-Dr00Ig_G.css">
   </head>
   <body>
     <div id="root"></div>
@@ -118,12 +117,34 @@
           if (localStorage.getItem('gs-no-analytics') === '1') return
         } catch (e) {}
         if (main) {
-          // Yandex Metrica for the main domain: page views only (no Webvisor, no click map, no form analytics).
-          var m = document.createElement('script')
-          m.async = true
-          m.src = 'https://mc.yandex.ru/metrika/tag.js'
-          m.onload = function () { if (window.ym) window.ym(114146851, 'init', { ssr: false, webvisor: false, clickmap: false, accurateTrackBounce: true, trackLinks: true }) }
-          document.head.appendChild(m)
+          // Official asynchronous command queue; defer automatic pageviews for React Router.
+          // Count public paths only, never query strings, hashes or account/referral routes.
+          var previous = ''
+          var started = false
+          window.gsMetricaPage = function () {
+            // Metrica only with the visitor's consent (cookie banner «Принять», owner 26.11.2026; 152-FZ)
+            try { if (localStorage.getItem('gs-no-analytics') === '1' || localStorage.getItem('gs-cookie-consent') !== 'all') return } catch (e) { return }
+            var path = location.pathname
+            if (/^\/(?:en\/)?(?:account|admin|dashboard|r)(?:\/|$)/.test(path)) { previous = ''; return }
+            var url = location.origin + path
+            if (url === previous) return
+            if (!started) {
+              started = true
+              window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments) }
+              window.ym.l = Date.now()
+              var m = document.createElement('script')
+              m.async = true
+              m.src = 'https://mc.yandex.ru/metrika/tag.js'
+              document.head.appendChild(m)
+              window.ym(114146851, 'init', { defer: true, ssr: false, webvisor: false, clickmap: false, accurateTrackBounce: true, trackLinks: false })
+            }
+            var referrer = previous
+            if (!referrer && document.referrer) {
+              try { referrer = new URL(document.referrer).origin } catch (e) {}
+            }
+            window.ym(114146851, 'hit', url, { referer: referrer })
+            previous = url
+          }
           return
         }
         var s = document.createElement('script')
@@ -161,13 +182,16 @@
           var l2 = /^\/lineage-2(\/|$)/.test(path) || game === 'lineage2' || (!game && !/^\/(minecraft|gta)/.test(path) && /^\/(catalog|rating|openings|favorites)(\/|$)/.test(path) && st.getItem('gs.lastWorld') === 'lineage2')
           if (l2) { d.setAttribute('data-l2bg', 'rainbow'); var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'image'; pl.href = '/media/l2test/rainbow-1536.webp'; document.head.appendChild(pl) }
         }
-        var m = document.createElement('script'); m.src = '/media/l2test/matte.js?v=20261117v'; m.defer = true; document.head.appendChild(m)
+        var m = document.createElement('script'); m.src = '/media/l2test/matte.js?v=20261121a'; m.defer = true; document.head.appendChild(m)
         // Admin background picker for Minecraft / GTA RP (idle unless html[data-admin=1]); outside the JS bundle
-        var bp = document.createElement('script'); bp.src = '/media/worlds/bgpicker.js?v=20261118b'; bp.defer = true; document.head.appendChild(bp)
+        var bp = document.createElement('script'); bp.src = '/media/worlds/bgpicker.js?v=20261121d'; bp.defer = true; document.head.appendChild(bp)
+        // Mode backgrounds (owner 20.11.2026): /minecraft/<mode> shows the mode picture, 9:16 on phones; idle on other pages
+        var mb = document.createElement('script'); mb.src = '/media/worlds/minecraft/mode-live.js?v=20261120d'; mb.defer = true; document.head.appendChild(mb)
         if (wide && !(c && c.saveData)) { var v = document.createElement('script'); v.src = '/media/l2test/live.js?v=20261115m'; v.defer = true; document.head.appendChild(v)
           // Minecraft cave video (owner 16.11.2026): the script checks the world itself and stays idle elsewhere
-          var mc = document.createElement('script'); mc.src = '/media/worlds/minecraft/cave-live.js?v=20261117o'; mc.defer = true; document.head.appendChild(mc) }
+          var mc = document.createElement('script'); mc.src = '/media/worlds/minecraft/cave-live.js?v=20261120a'; mc.defer = true; document.head.appendChild(mc) }
       } catch (e) {}
     </script>
+
   </body>
 </html>

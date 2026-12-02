@@ -21,19 +21,23 @@
 
   // Tint is chosen per kind of page (owner 17.11: «точечно, например в ЛК»): the world pages, the inner lists, a server page, the cabinet.
   const KINDS = { world: 'Главная мира и хроники', inner: 'Каталог, ТОП, открытия', server: 'Страница сервера', account: 'Кабинет' }
-  const DEFAULT_TINT = { world: 100, inner: 100, server: 100, account: 55 }
+  // Phones (owner 21.11.2026, his own values from the panel become the default for everybody): picture 140 % bright, plaques dense so text reads (his panel showed 80 / 80→50 / 90; the lists get 80 and the server page 90: his 140 % picture is bright and 50–70 % still read pale, 21.11).
+  // Wide screens (owner 21.11: «каталог / рейты / рейтинг слишком прозрачно на ПК»): catalogue, top, openings 80 % and server page 90 % for every world; the world page and the picture brightness stay as they were. The per-device choice of the panel is read for admins only.
+  const isPhone = () => matchMedia('(max-width:767px)').matches
+  const mk = (d, p) => new Proxy({}, { get: (_, k) => (isPhone() ? p : d)[k] })
+  const DEFAULT_TINT = mk({ world: 100, inner: 100, server: 100, account: 55 }, { world: 140, inner: 140, server: 140, account: 140 })
   const pageKind = () => { const p = location.pathname.replace(/^\/en(?=\/|$)/, ''); return /^\/account/.test(p) ? 'account' : /^\/server\//.test(p) ? 'server' : /^\/(catalog|rating|openings|favorites)(\/|$)/.test(p) ? 'inner' : 'world' }
   const bgText = (k, v) => (k === 'account' ? 'Фон кабинета (затемнение)' : 'Фон: ' + KINDS[k] + ' (яркость картинки)') + ' · ' + v + '%'
   const glassKey = k => k === 'account' ? 'gs.wbg.glass' : 'gs.wbg.glass.' + k
-  const DEFAULT_GLASS = { world: 20, inner: 20, server: 20, account: 95 }
-  const readTint = k => { const v = Number(get('gs.wbg.tint.' + k) ?? get('gs.wbg.tint')); return Math.min(140, Math.max(10, Number.isFinite(v) && v > 0 ? v : DEFAULT_TINT[k])) }
+  const DEFAULT_GLASS = mk({ world: 20, inner: 80, server: 90, account: 95 }, { world: 80, inner: 80, server: 90, account: 90 })
+  const readTint = k => { const v = root.dataset.admin === '1' ? Number(get('gs.wbg.tint.' + k) ?? get('gs.wbg.tint')) : 0; return Math.min(140, Math.max(10, Number.isFinite(v) && v > 0 ? v : DEFAULT_TINT[k])) }
 
   function state() {
     const g = root.dataset.world
     const on = root.dataset.admin === '1' && !!BG[g] && (!BG[g].phone || matchMedia('(max-width:767px)').matches) && !/(^|\/)server\//.test(location.pathname)
     const cur = on ? get('gs.wbg.' + g) || 'now' : 'now'
     // the animation switch belongs to the cave only: the picked cave, or «Текущий фон» of Minecraft (the cave is its default on desktop)
-    const tintOn = root.dataset.admin === '1' && !!BG[g] && (!BG[g].phone || matchMedia('(max-width:767px)').matches)
+    const tintOn = !!BG[g] && (root.dataset.admin === '1' ? (!BG[g].phone || isPhone()) : isPhone())
     return { g, on, tintOn, cur, cave: on && g === 'minecraft' && (cur === 'cave' || cur === 'now'), anim: get('gs.wbg.anim') !== 'off', speed: ['0.5', '0.75', '1'].includes(get('gs.wbg.speed')) ? get('gs.wbg.speed') : '0.5' }
   }
 
@@ -46,7 +50,7 @@
     // the cabinet gets a full-screen veil (--acc-veil, default in m2.css), every other page a brightness filter on its picture layers
     // cabinet glass: how dense the cards are, 0 (clear) … 100 (black), independent of the picture (--acc-glass)
     // plaques of every other page: --page-glass (GlassLab surfaces and m2.css), chosen per kind of page, the picture stays as it is
-    const gk = glassKey(kind), glassRaw = get(gk), glass = Number(glassRaw), glassOn = tintOn && glassRaw !== null && Number.isFinite(glass)
+    const gk = glassKey(kind), glassRaw = root.dataset.admin === '1' ? get(gk) : null, own = glassRaw !== null && Number.isFinite(Number(glassRaw)), glass = own ? Number(glassRaw) : DEFAULT_GLASS[kind], glassOn = (tintOn && own) || (isPhone() ? tintOn : (kind === 'inner' || kind === 'server'))
     const alpha = String(Math.min(0.92, Math.max(0, glass / 100 * 0.92)))
     if (glassOn && kind === 'account') root.style.setProperty('--acc-glass', alpha); else root.style.removeProperty('--acc-glass')
     if (glassOn && kind !== 'account') { root.style.setProperty('--page-glass', alpha); root.style.setProperty('--page-glass-rgb', '16,20,27'); root.dataset.pageGlass = '1' } else { root.style.removeProperty('--page-glass'); root.style.removeProperty('--page-glass-rgb'); delete root.dataset.pageGlass }
