@@ -57,7 +57,10 @@
       } catch (e) {}
     </script>
     <style>html[data-m2-boot] #root{visibility:hidden}html[data-m2-boot] body{background:#0b0d11}</style>
-    <script type="module" crossorigin src="/assets/index-Ds323mp4.js"></script>
+    <script>
+/* Isolated GitHub Pages fixture only. Never grants production permissions. */
+(()=>{const q=new URLSearchParams(location.search),roles={owner:'OWNER',clan:'CLAN_OWNER',media:'MEDIA_OWNER'},names={owner:'Демо Владелец сервера',clan:'Демо Глава клана',media:'Демо Автор медиа'},r=q.get('role');if(location.hostname!=='aire1nmusic-lang.github.io'||q.get('ad-demo')!=='1'||!roles[r])return;document.documentElement.dataset.adCabinet=r;const real=window.fetch.bind(window);window.fetch=(input,init)=>{const u=new URL(typeof input==='string'?input:input instanceof URL?input.href:input.url,location.href),m=(init?.method||(input instanceof Request?input.method:'GET')).toUpperCase(),json=(value,status=200)=>Promise.resolve(new Response(JSON.stringify(value),{status,headers:{'content-type':'application/json'}}));if(!['GET','HEAD'].includes(m))return json({error:{code:'preview_read_only',message:'Демонстрационный кабинет: реальные операции запрещены'}},503);if(u.origin===location.origin&&u.pathname==='/__snap/auth_me.json')return json({user:{id:'ad-demo-'+r,displayName:names[r],email:'demo@example.test',emailVerified:true,roles:['PLAYER',roles[r]],permissions:[],provider:'EMAIL',loginMethod:'email'},privateCore:true,emailLogin:true,providers:[]});return real(input,init);};})();
+</script><script type="module" crossorigin src="/assets/index-Ds323mp4.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-XKyaHtl9.js">
     <link rel="modulepreload" crossorigin href="/assets/shared-B5zaEj2H.js">
     <link rel="stylesheet" crossorigin href="/assets/shared-BNeyxcRX.css">
@@ -193,5 +196,22 @@
       } catch (e) {}
     </script>
 
-  </body>
+  <style>
+html[data-ad-cabinet] .ad-cabinet-tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border:1px solid #ffffff25;border-radius:12px;background:#101620;color:#ddd;margin:12px 0;font:13px/1.5 system-ui}
+html[data-ad-cabinet] .ad-cabinet-tools a,html[data-ad-cabinet] .ad-cabinet-tools button{border:1px solid #ffffff30;color:#eef2f6;background:#141e2b;border-radius:8px;padding:8px 11px;min-height:40px;text-decoration:none}
+html[data-ad-cabinet] .ad-cabinet-tools a[aria-current],html[data-ad-cabinet] .ad-cabinet-tools button[aria-pressed=true]{color:#c8f75c;border-color:#c8f75c88}
+html[data-ad-cabinet] #ad-cabinet-panel{grid-column:1/-1;min-width:0;width:100%}html[data-ad-cabinet] #ad-cabinet-panel iframe{display:block;width:100%;border:0;min-height:540px;background:transparent}
+html[data-ad-cabinet][data-ad-open='1'] #account-panel{display:none!important}
+html[data-ad-cabinet][data-ad-open='1'] #tab-advertising{background:#c8f75c18;color:#c8f75c;border-color:#c8f75c55}
+html[data-ad-cabinet] #ad-cabinet-panel[hidden]{display:none!important}
+</style><script>
+(()=>{const r=document.documentElement.dataset.adCabinet;if(!r)return;let open=new URLSearchParams(location.search).get('adtab')!=='0',loading=false;const root=document.documentElement;root.dataset.adOpen=open?'1':'0';
+const roles={owner:'Сервер',clan:'Клан',media:'Медиа'};function toggle(v){open=v;root.dataset.adOpen=v?'1':'0';const p=document.getElementById('ad-cabinet-panel'),b=document.getElementById('tab-advertising'),s=document.getElementById('ad-cabinet-open');if(p)p.hidden=!v;if(b)b.setAttribute('aria-selected',String(v));if(s)s.setAttribute('aria-pressed',String(v));if(v){document.querySelectorAll('.gs-account-tabs [role=tab]:not(#tab-advertising)').forEach(t=>t.setAttribute('aria-selected','false'));}const q=new URL(location.href);q.searchParams.set('adtab',v?'1':'0');history.replaceState(history.state,'',q);}
+function sync(){if(loading)return;loading=true;try{const grid=document.querySelector('.gs-account-grid.gs-account-tabbed')||document.getElementById('account-panel')?.parentElement,base=document.getElementById('account-panel');if(!grid||!base)return;const strip=grid.querySelector('.gs-account-tabs');if(strip&&!strip.querySelector('#tab-advertising')){const b=document.createElement('button');b.type='button';b.id='tab-advertising';b.className='gs-account-tab';b.setAttribute('role','tab');b.setAttribute('aria-controls','ad-cabinet-panel');b.setAttribute('aria-selected',String(open));b.textContent='Реклама';const a=strip.querySelector('#tab-promo');if(a)a.after(b);else strip.append(b);b.addEventListener('click',()=>toggle(true));}
+if(!document.getElementById('ad-cabinet-tools')){const tool=document.createElement('nav');tool.id='ad-cabinet-tools';tool.className='ad-cabinet-tools';const caption=document.createElement('strong');caption.textContent='Демо кабинета:';tool.append(caption);for(const [key,name]of Object.entries(roles)){const a=document.createElement('a');a.textContent=name;a.href='/account/?ad-demo=1&role='+key+'&adtab=1&game=lineage2';if(key===r)a.setAttribute('aria-current','page');tool.append(a);}const b=document.createElement('button');b.type='button';b.id='ad-cabinet-open';b.textContent='Реклама';b.setAttribute('aria-pressed',String(open));b.onclick=()=>toggle(true);tool.append(b);const exit=document.createElement('button');exit.type='button';exit.textContent='← Кабинет';exit.onclick=()=>toggle(false);tool.append(exit);const link=document.createElement('a');link.textContent='Все рекламные места';link.href='/advertising/';tool.append(link);grid.insertBefore(tool,base);}
+if(!document.getElementById('ad-cabinet-panel')){const p=document.createElement('section');p.id='ad-cabinet-panel';p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tab-advertising');p.hidden=!open;const f=document.createElement('iframe');f.title='Реклама — демонстрационный кабинет';f.src='/advertising/?embed=1&role='+r;f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');f.onload=()=>{try{const inner=f.contentDocument,fit=()=>{const h=inner.getElementById('market-shell')?.getBoundingClientRect().height||inner.body.scrollHeight;f.style.height=Math.ceil(h+24)+'px'};new ResizeObserver(fit).observe(inner.getElementById('market-shell')||inner.body);fit()}catch{f.style.height='1200px'}};p.append(f);base.after(p);}
+const panel=document.getElementById('ad-cabinet-panel');if(panel)panel.hidden=!open;if(open)document.querySelectorAll('.gs-account-tabs [role=tab]:not(#tab-advertising)').forEach(t=>t.setAttribute('aria-selected','false'));
+}finally{loading=false}}
+document.addEventListener('click',e=>{const t=e.target.closest?.('.gs-account-tabs [role=tab]');if(t&&t.id!=='tab-advertising')toggle(false)},true);new MutationObserver(sync).observe(document.documentElement,{childList:true,subtree:true});sync();})();
+</script></body>
 </html>
