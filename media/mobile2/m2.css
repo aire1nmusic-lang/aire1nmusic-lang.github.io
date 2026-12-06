@@ -175,7 +175,7 @@ html[data-m2] .m2-place.p2 .m2-place-lbl{color:#e3e9f0}
 html[data-m2] .m2-place.p3 .m2-place-lbl{color:#f0b58c}
 html[data-m2] .m2-place .m2-gbar{left:6px;right:6px;bottom:6px;padding:6px 6px 6px 12px;border-radius:14px}
 html[data-m2] .m2-place .m2-name{font-size:17px}
-html[data-m2] .m2-place .m2-fav{width:40px;height:40px}
+html[data-m2] .m2-place .m2-fav{width:44px;height:44px}
 html[data-m2] .l2a .m2-leaders--people{order:5;margin-top:22px}
 html[data-m2] .l2a .owner{order:6}
 html[data-m2] .m2-leaders--people .m2-sec-h h2{color:#e6ffb8}
@@ -752,3 +752,10 @@ html[data-m2] body .gs-server-profile .gs-profile-dossier:not(#a):not(#b){margin
 .m2-notes-caption { margin:2px 0 12px; color:#becbd7; font-size:14px; }
 .m2-reminder-link { display:flex; align-items:center; min-height:44px; color:#d5ff9a; text-decoration:underline; text-underline-offset:4px; }
 .m2-tile small { overflow-wrap:anywhere; }
+
+/* Advertising entry of the phone cabinet: a wide accent tile, not a row hidden in the list */
+html[data-m2] .m2-ads{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 14px;text-align:left;border:1px solid rgb(198 255 82 / .5);background:linear-gradient(135deg,rgb(198 255 82 / .12),rgb(198 255 82 / .03))}
+html[data-m2] .m2-ads>svg:first-child{flex:none;color:#c6ff52}
+html[data-m2] .m2-ads>span{flex:1;min-width:0}
+html[data-m2] .m2-ads b{display:block;font-size:15px}
+html[data-m2] .m2-ads small{display:block;margin-top:2px;color:#9aa6b4;font-size:12px}
