@@ -6,6 +6,8 @@
  * Change the ?v= in index.html whenever this file changes.
  */
 (() => {
+  // Not inside a frame: the advertising studio shows the real page in one, and the button covered the banner there.
+  if (window.top !== window) return
   const BG = {
     minecraft: { dir: 'minecraft', items: [['village', 'Деревня на закате'], ['oasis', 'Золотой оазис'], ['nether', 'Крепость Нижнего мира'], ['sky', 'Парящий замок'], ['cave', 'Пещера кристаллов']] },
     gtarp: { dir: 'gta-rp', items: [['race', 'Гонка к городу'], ['night', 'Вертолёт под луной'], ['sunset', 'Неоновый закат'], ['la', 'Лос-Анджелес'], ['heli', 'Площадка с героями']] },
