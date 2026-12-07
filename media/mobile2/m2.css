@@ -760,3 +760,19 @@ html[data-m2] .m2-ads>svg:first-child{flex:none;color:#c6ff52}
 html[data-m2] .m2-ads>span{flex:1;min-width:0}
 html[data-m2] .m2-ads b{display:block;font-size:15px}
 html[data-m2] .m2-ads small{display:block;margin-top:2px;color:#9aa6b4;font-size:12px}
+
+/* ===== phone cabinet, testers 07.12: mail notice first, owner buttons last under a quiet heading, wallet retry ===== */
+html[data-m2] .m2-mail{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 12px;border-color:#f2c46b66;background-image:radial-gradient(120% 140% at 0 0,#f2c46b26,transparent 60%),linear-gradient(180deg,#ffffff0d,#ffffff02 50%)}
+html[data-m2] .m2-mail>svg{flex:none;color:#f2c46b;margin-top:2px}
+html[data-m2] .m2-mail>span{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px}
+html[data-m2] .m2-mail b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+html[data-m2] .m2-mail small{color:#c4ced8;font-size:12.5px;line-height:1.35}
+html[data-m2] .m2-mail .m2-wide{margin-top:2px;min-height:44px}
+html[data-m2] .m2-owners{display:grid;gap:8px;margin-top:4px}
+html[data-m2] .m2-owners>h4{margin:0 2px;font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8c97a6;line-height:1.35}
+html[data-m2] .m2-sum-retry{width:100%;min-height:44px;text-align:left;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+html[data-m2] .m2-sum-retry>span{display:flex;flex-direction:column;min-width:0;white-space:normal}
+html[data-m2] .m2-sum-retry b{font-size:17px!important;color:#ffd7a1!important}
+html[data-m2] .m2-sum-retry small{color:#9aa6b4;font-size:12.5px;white-space:normal}
+html[data-m2] .m2-srv .gs-emblem{flex:none;border-radius:16px}
+html[data-m2] .m2-stats button{min-height:44px}
